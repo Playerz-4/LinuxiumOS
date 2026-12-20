@@ -46,7 +46,7 @@ assets/
 └── wallpapers/             six scenes shipped in the OS
 
 plymouth/linuxium/          the boot splash theme (Ubuntu-style, GPL-2.0)
-grub/theme/                 GRUB menu theme (mascot background + icons)
+grub/theme/                 GRUB menu theme (starry-night artwork + icons)
 
 live-build/                 live-build tree for the ISO
 ├── auto/config             lb config, driven by config/linuxium.yml

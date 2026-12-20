@@ -7,9 +7,11 @@
 #   plymouth/linuxium/linuxium_logo.png      (splash logo, 360x360)
 #   plymouth/linuxium/progress_dot_off.png   (unlit progress dot, white)
 #   plymouth/linuxium/progress_dot_on.png    (lit progress dot, accent blue)
-#   grub/theme/background.png                (1920x1080 GRUB background)
 #   grub/theme/icons/*.png                   (48x48 entry icons)
 #   grub/theme/selected_item_*.png           (9-slice menu highlight)
+#
+# NOTE: grub/theme/background.png is hand-made artwork and is never
+# regenerated here.
 #
 # All outputs are committed to git; re-run this script only when the
 # mascot artwork or the palette changes.
@@ -21,9 +23,7 @@ MASCOT="${ROOT}/assets/mascot/linuxium-mascot-1024.png"
 OUT_PLYMOUTH="${ROOT}/plymouth/linuxium"
 OUT_GRUB="${ROOT}/grub/theme"
 
-# Brand palette (must match config/linuxium.yml and the Plymouth script)
-BG_TOP="#0d1f45"
-BG_BOTTOM="#051029"
+# Brand accent (must match config/linuxium.yml and the Plymouth script)
 ACCENT="#1f5cff"
 
 command -v convert >/dev/null 2>&1 || {
@@ -50,13 +50,6 @@ convert -size 24x24 xc:none -fill '#ffffff' \
 convert -size 24x24 xc:none -fill "${ACCENT}" \
     -draw "circle 12,12 12,7" \
     "${OUT_PLYMOUTH}/progress_dot_on.png"
-
-echo "==> GRUB background (1920x1080)"
-convert -size 1920x1080 "gradient:${BG_TOP}-${BG_BOTTOM}" /tmp/linuxium-bg.$$.$$.png
-convert /tmp/linuxium-bg.$$.$$.png \
-    \( "$MASCOT" -resize 360x360 \) -geometry +780+170 -composite \
-    "${OUT_GRUB}/background.png"
-rm -f /tmp/linuxium-bg.$$.$$.png
 
 echo "==> GRUB icons (48x48)"
 convert "$MASCOT" -resize 48x48 /tmp/linuxium-icon.$$.$$.png
