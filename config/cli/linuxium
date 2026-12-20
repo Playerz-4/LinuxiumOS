@@ -16,6 +16,14 @@
 #   linuxium help            this help
 #
 # POSIX sh, zero dependencies — works on any Linuxium or Debian host.
+#
+# The command is a feature: it refuses to run while disabled in
+# Linuxium Settings (flag file written by /usr/libexec/linuxium-feature).
+
+if [ -e /etc/linuxium/cli.disabled ]; then
+    printf 'linuxium: disabled — enable the linuxium command in Linuxium Settings.\n' >&2
+    exit 1
+fi
 
 set -u
 
@@ -250,6 +258,10 @@ cmd_doctor() {
         fi
     }
     grep_id() { grep -q '^ID=linuxium$' "$1"; }
+    banner_installed() {
+        [ -x /etc/update-motd.d/50-linuxium ] \
+            || [ -x /etc/update-motd.d/50-linuxium.disabled ]
+    }
     wallpapers_ok() {
         n=0
         for f in "${WALLPAPER_DIR}"/*.png; do
@@ -272,7 +284,7 @@ cmd_doctor() {
     check "GNOME defaults compiled (dconf)" test -f /etc/dconf/db/local.db
     check "linuxium CLI installed" test -x /usr/bin/linuxium
     check "Linuxium Settings installed" test -x /usr/bin/linuxium-settings
-    check "login banner installed" test -x /etc/update-motd.d/50-linuxium
+    check "login banner installed" banner_installed
     check "wallpaper rotator installed" \
         test -f /etc/systemd/user/linuxium-wallpaper-rotator.timer
 
@@ -281,6 +293,13 @@ cmd_doctor() {
             linuxium-wallpaper-rotator.timer 2>/dev/null || true)"
         printf '  ℹ wallpaper rotator: %s (opt-in — Linuxium Settings)\n' \
             "${rotator_state:-unknown}"
+        if [ -x /etc/update-motd.d/50-linuxium ]; then
+            banner_state="on"
+        else
+            banner_state="off"
+        fi
+        printf '  ℹ login banner: %s (opt-in — Linuxium Settings)\n' \
+            "${banner_state}"
     fi
 
     if [ "$failures" -gt 0 ]; then

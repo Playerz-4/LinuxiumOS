@@ -27,33 +27,33 @@ centred, five progress dots below.
 
 ## Unique features
 
-- **`linuxium` CLI** — Lynx in your terminal, pure POSIX sh with zero
-  dependencies:
-  - `linuxium` / `linuxium fetch` — ASCII Lynx banner plus OS, kernel,
-    GNOME, uptime, splash theme and package count
-  - `linuxium wallpaper list|next|prev|random|set <name>` — cycle the six
-    shipped scenes (updates background *and* lock screen)
-  - `linuxium doctor` — ✓/✗ health check of every piece of branding
-    (os-release, splash, GRUB, dconf, CLI, banner, rotator)
-  - `linuxium splash` — current Plymouth status and rebuild command
-  - `linuxium tip` — a random tip, signed by Lynx
-- **Lynx greets you at login** — `/etc/update-motd.d/50-linuxium` draws the
-  ASCII penguin with the OS name on every local or SSH terminal login.
-- **Wallpaper rotator (opt-in)** — a systemd *user* timer
-  (`linuxium-wallpaper-rotator.timer`) that switches to the next Lynx scene
-  every 30 minutes (15/30/60 selectable). **Off by default**: turn it on
-  from **Linuxium Settings** in the app grid, or run
-  `linuxium wallpaper rotator on`.
-- **Linuxium Settings** — a small GTK app (app grid → *Linuxium Settings*)
-  for the options GNOME doesn't ship: the wallpaper-rotator toggle and
-  interval, plus a shortcut to the Background panel.
-- **Branded terminal** — GNOME Terminal defaults to the "Linuxium" profile:
-  navy background, blue accents, GitHub-dark palette, 10 000 lines of
-  scrollback — set through system dconf defaults.
-- **Blue GNOME accent** — `accent-color='blue'` matches the mascot on
-  GNOME 47+ (harmlessly ignored on older versions).
+**Linuxium Settings** (app grid → *Linuxium Settings*) is the hub: every
+feature below has a toggle there, and **every feature is disabled on a
+fresh install** — flip a switch to opt in. Privileged toggles ask for your
+password via PolicyKit.
+
+| Feature | What you get when enabled | Where the state lives |
+| --- | --- | --- |
+| **`linuxium` command** | Lynx in your terminal: `linuxium fetch`, `wallpaper`, `doctor`, `splash`, `tip` | `/etc/linuxium/cli.disabled` flag (admin) |
+| **Lynx login banner** | ASCII Lynx greets you at every terminal login | `/etc/update-motd.d/50-linuxium` vs `.disabled` (admin) |
+| **Wallpaper rotator** | Switches to the next Lynx scene every 15/30/60 min | systemd user timer |
+| **Linuxium terminal** | Navy `#0d1f45` GNOME Terminal profile, blue accents, 10k scrollback | per-user gsettings |
+| **Blue GNOME accent** | `accent-color='blue'` for GNOME 47+ apps (ignored on older) | per-user gsettings |
+
+The `linuxium` command itself (once enabled) gives you:
+
+```text
+linuxium fetch           Lynx banner + OS/kernel/GNOME/uptime info
+linuxium wallpaper ...   list|next|prev|random|set — six shipped scenes
+linuxium wallpaper rotator on|off|status
+linuxium doctor          ✓/✗ health check of every piece of branding
+linuxium splash          Plymouth status + rebuild command
+linuxium tip             a random tip, signed by Lynx
+```
+
 - **Live session identity** — the live environment boots with
   `hostname=linuxium username=linuxium` instead of generic Debian defaults.
+  (A boot parameter, not a runtime toggle.)
 
 ## Boot screens
 
@@ -67,7 +67,13 @@ centred, five progress dots below.
 config/                     OS configuration (single source of truth)
 ├── linuxium.yml            build manifest: distro, ISO, branding, packages
 ├── os-release              /etc/os-release content
-├── dconf/00-linuxium       GNOME system defaults
+├── dconf/00-linuxium       GNOME system defaults (wallpaper, favourites)
+├── cli/linuxium            the linuxium command (feature-flag aware)
+├── motd/50-linuxium        Lynx login banner
+├── settings/               Linuxium Settings app — every feature toggle
+├── helper/linuxium-feature privileged toggles, run through pkexec
+├── systemd/user/           wallpaper rotator timer + service
+├── desktop/                .desktop entry for the settings app
 ├── gnome-background-properties/linuxium.xml
 └── grub/grub-defaults.cfg  GRUB drop-in (theme, gfxmode, quiet splash)
 
@@ -112,6 +118,8 @@ Or use the GitHub Actions workflows:
 sudo ./scripts/install-plymouth-theme.sh   # Ubuntu-style splash with mascot
 sudo ./scripts/install-grub-theme.sh       # mascot GRUB menu background
 sudo ./scripts/install-branding.sh         # os-release, wallpapers, GNOME defaults
+                                           # (features install disabled — opt in
+                                           #  from Linuxium Settings)
 # or all three:
 make install-all
 ```

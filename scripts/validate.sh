@@ -33,7 +33,8 @@ while IFS= read -r file; do
 done < <(
     find "${ROOT}/scripts" -name '*.sh' -type f | sort
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
-    printf '%s\n' "${ROOT}/config/cli/linuxium" "${ROOT}/config/motd/50-linuxium"
+    printf '%s\n' "${ROOT}/config/cli/linuxium" "${ROOT}/config/motd/50-linuxium" \
+        "${ROOT}/config/helper/linuxium-feature"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -94,9 +95,9 @@ REQUIRED_FILES=(
     "config/linuxium.yml"
     "config/os-release"
     "config/dconf/00-linuxium"
-    "config/dconf/01-linuxium-terminal"
     "config/gnome-background-properties/linuxium.xml"
     "config/grub/grub-defaults.cfg"
+    "config/helper/linuxium-feature"
     "config/cli/linuxium"
     "config/motd/50-linuxium"
     "config/settings/linuxium-settings.py"
@@ -135,6 +136,7 @@ EXECUTABLES=(
     "config/cli/linuxium"
     "config/motd/50-linuxium"
     "config/settings/linuxium-settings.py"
+    "config/helper/linuxium-feature"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"

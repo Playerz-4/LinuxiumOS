@@ -40,13 +40,28 @@ echo "==> Installing mascot icon"
 install -D -m 0644 "${ROOT}/assets/mascot/linuxium-mascot-1024.png" \
     /usr/share/pixmaps/linuxium.png
 
-echo "==> Installing linuxium CLI, login banner and settings app"
+echo "==> Installing linuxium CLI, settings app and feature helper"
 install -D -m 0755 "${ROOT}/config/cli/linuxium" /usr/bin/linuxium
 install -D -m 0755 "${ROOT}/config/settings/linuxium-settings.py" \
     /usr/bin/linuxium-settings
+install -D -m 0755 "${ROOT}/config/helper/linuxium-feature" \
+    /usr/libexec/linuxium-feature
 install -D -m 0644 "${ROOT}/config/desktop/linuxium-settings.desktop" \
     /usr/share/applications/linuxium-settings.desktop
-install -D -m 0755 "${ROOT}/config/motd/50-linuxium" /etc/update-motd.d/50-linuxium
+
+# Features default to DISABLED (opt-in from Linuxium Settings). Only set
+# the defaults when the feature has never been configured on this host,
+# so re-running the installer preserves the user's choices.
+if [ ! -e /etc/update-motd.d/50-linuxium ] \
+    && [ ! -e /etc/update-motd.d/50-linuxium.disabled ]; then
+    install -D -m 0755 "${ROOT}/config/motd/50-linuxium" \
+        /etc/update-motd.d/50-linuxium.disabled
+fi
+if [ ! -d /etc/linuxium ]; then
+    mkdir -p /etc/linuxium
+    : > /etc/linuxium/cli.disabled
+fi
+
 # Wallpaper rotator units are installed but left disabled (opt-in).
 mkdir -p /etc/systemd/user
 install -m 0644 "${ROOT}"/config/systemd/user/*.service \
@@ -57,8 +72,6 @@ echo "==> Installing GNOME system defaults (dconf)"
 mkdir -p /etc/dconf/db/local.d
 install -m 0644 "${ROOT}/config/dconf/00-linuxium" \
     /etc/dconf/db/local.d/00-linuxium
-install -m 0644 "${ROOT}/config/dconf/01-linuxium-terminal" \
-    /etc/dconf/db/local.d/01-linuxium-terminal
 if command -v dconf >/dev/null 2>&1; then
     dconf update
 else
