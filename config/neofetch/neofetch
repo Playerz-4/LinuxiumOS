@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#
+# neofetch — Linuxium entry point.
+#
+# Runs the vendored upstream neofetch (third_party/neofetch, MIT)
+# with the system-wide Linuxium config, which points neofetch at the
+# Lynx ASCII logo (config/neofetch/linuxium.ascii). Upstream neofetch
+# has no system-config search path of its own, hence the wrapper.
+#
+# A user-supplied --config is parsed after ours and still wins.
+
+exec /usr/libexec/neofetch/neofetch --config /etc/neofetch/config.conf "$@"

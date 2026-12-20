@@ -22,6 +22,8 @@ centred, five progress dots below.
   boot messages, fsck status line and passphrase prompt support.
 - **Wallpaper collection** — six Linuxium scenes installed to
   `/usr/share/backgrounds/linuxium` and registered with GNOME Settings.
+- **Branded neofetch** — `neofetch` comes preinstalled and draws Lynx
+  as its ASCII logo, rendered from the mascot artwork.
 - **Everything as code** — build manifest in YAML, all actions as shell
   scripts, CI as GitHub Actions.
 - **Live session identity** — the live environment boots with
@@ -40,6 +42,7 @@ config/                     OS configuration (single source of truth)
 ├── linuxium.yml            build manifest: distro, ISO, branding, packages
 ├── os-release              /etc/os-release content
 ├── dconf/00-linuxium       GNOME system defaults (wallpaper, favourites)
+├── neofetch/               neofetch wrapper, system config, Lynx ASCII logo
 ├── gnome-background-properties/linuxium.xml
 └── grub/grub-defaults.cfg  GRUB drop-in (theme, gfxmode, quiet splash)
 
@@ -49,6 +52,7 @@ assets/
 
 plymouth/linuxium/          the boot splash theme (Ubuntu-style, GPL-2.0)
 grub/theme/                 GRUB menu theme (starry-night artwork + icons)
+third_party/neofetch/       vendored neofetch 7.1.0 (MIT, archived upstream)
 
 live-build/                 live-build tree for the ISO
 ├── auto/config             lb config, driven by config/linuxium.yml
@@ -105,5 +109,7 @@ distribution, ISO metadata and the package list are all read from it by
 - The Plymouth splash (`plymouth/linuxium/linuxium.script`) is adapted from
   Ubuntu's `ubuntu-logo` theme — original work © 2009 Canonical Ltd.,
   written by Alberto Milone, based on Charlie Brej's script plugin example.
+- `neofetch` © 2015-2020 Dylan Araps, [MIT](third_party/neofetch/LICENSE.md),
+  vendored unmodified at 7.1.0 — Debian trixie no longer packages it.
 - LinuxiumOS itself is distributed under the [GPL-2.0](LICENSE).
 - Mascot and wallpapers: Linuxium artwork.

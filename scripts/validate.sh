@@ -33,6 +33,8 @@ while IFS= read -r file; do
 done < <(
     find "${ROOT}/scripts" -name '*.sh' -type f | sort
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
+    printf '%s\n' "${ROOT}/config/neofetch/neofetch" \
+        "${ROOT}/config/neofetch/config.conf"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -95,6 +97,13 @@ REQUIRED_FILES=(
     "config/dconf/00-linuxium"
     "config/gnome-background-properties/linuxium.xml"
     "config/grub/grub-defaults.cfg"
+    "config/neofetch/neofetch"
+    "config/neofetch/config.conf"
+    "config/neofetch/linuxium.ascii"
+    "third_party/neofetch/neofetch"
+    "third_party/neofetch/neofetch.1"
+    "third_party/neofetch/LICENSE.md"
+    "third_party/neofetch/README.md"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
@@ -124,6 +133,9 @@ EXECUTABLES=(
     "scripts/install-branding.sh"
     "scripts/render-boot-preview.sh"
     "scripts/generate-theme-assets.sh"
+    "scripts/generate-neofetch-ascii.sh"
+    "config/neofetch/neofetch"
+    "third_party/neofetch/neofetch"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"

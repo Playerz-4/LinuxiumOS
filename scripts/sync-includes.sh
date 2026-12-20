@@ -61,6 +61,18 @@ install -m 0644 "${ROOT}/config/gnome-background-properties/linuxium.xml" \
 install -m 0644 "${ROOT}/config/grub/grub-defaults.cfg" \
     "${INCLUDES}/etc/default/grub.d/99-linuxium.cfg"
 
+echo "==> Installing neofetch with the Lynx logo"
+install -D -m 0755 "${ROOT}/third_party/neofetch/neofetch" \
+    "${INCLUDES}/usr/libexec/neofetch/neofetch"
+install -D -m 0755 "${ROOT}/config/neofetch/neofetch" \
+    "${INCLUDES}/usr/bin/neofetch"
+install -D -m 0644 "${ROOT}/config/neofetch/config.conf" \
+    "${INCLUDES}/etc/neofetch/config.conf"
+install -D -m 0644 "${ROOT}/config/neofetch/linuxium.ascii" \
+    "${INCLUDES}/usr/share/neofetch/linuxium.ascii"
+install -D -m 0644 "${ROOT}/third_party/neofetch/neofetch.1" \
+    "${INCLUDES}/usr/share/man/man1/neofetch.1"
+
 echo "==> Copying wallpapers"
 install -m 0644 "${ROOT}"/assets/wallpapers/*.png \
     "${INCLUDES}/usr/share/backgrounds/linuxium/"
