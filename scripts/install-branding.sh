@@ -40,6 +40,17 @@ echo "==> Installing mascot icon"
 install -D -m 0644 "${ROOT}/assets/mascot/linuxium-mascot-1024.png" \
     /usr/share/pixmaps/linuxium.png
 
+echo "==> Installing neofetch with the Lynx logo"
+install -D -m 0755 "${ROOT}/third_party/neofetch/neofetch" \
+    /usr/libexec/neofetch/neofetch
+install -D -m 0755 "${ROOT}/config/neofetch/neofetch" /usr/bin/neofetch
+install -D -m 0644 "${ROOT}/config/neofetch/config.conf" \
+    /etc/neofetch/config.conf
+install -D -m 0644 "${ROOT}/config/neofetch/linuxium.ascii" \
+    /usr/share/neofetch/linuxium.ascii
+install -D -m 0644 "${ROOT}/third_party/neofetch/neofetch.1" \
+    /usr/share/man/man1/neofetch.1
+
 echo "==> Installing GNOME system defaults (dconf)"
 mkdir -p /etc/dconf/db/local.d
 install -m 0644 "${ROOT}/config/dconf/00-linuxium" \
