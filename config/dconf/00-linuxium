@@ -18,3 +18,4 @@ favorite-apps=['org.gnome.Nautilus.desktop', 'firefox-esr.desktop', 'org.gnome.T
 [org/gnome/desktop/interface]
 clock-show-date=true
 enable-animations=true
+accent-color='blue'

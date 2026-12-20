@@ -56,10 +56,23 @@ echo "==> Copying OS identity and GNOME defaults"
 install -m 0644 "${ROOT}/config/os-release" "${INCLUDES}/usr/lib/os-release"
 install -m 0644 "${ROOT}/config/dconf/00-linuxium" \
     "${INCLUDES}/etc/dconf/db/local.d/00-linuxium"
+install -m 0644 "${ROOT}/config/dconf/01-linuxium-terminal" \
+    "${INCLUDES}/etc/dconf/db/local.d/01-linuxium-terminal"
 install -m 0644 "${ROOT}/config/gnome-background-properties/linuxium.xml" \
     "${INCLUDES}/usr/share/gnome-background-properties/linuxium.xml"
 install -m 0644 "${ROOT}/config/grub/grub-defaults.cfg" \
     "${INCLUDES}/etc/default/grub.d/99-linuxium.cfg"
+
+echo "==> Installing linuxium CLI, login banner and wallpaper rotator"
+install -D -m 0755 "${ROOT}/config/cli/linuxium" "${INCLUDES}/usr/bin/linuxium"
+install -D -m 0755 "${ROOT}/config/motd/50-linuxium" \
+    "${INCLUDES}/etc/update-motd.d/50-linuxium"
+mkdir -p "${INCLUDES}/etc/systemd/user/default.target.wants"
+install -m 0644 "${ROOT}"/config/systemd/user/*.service \
+    "${ROOT}"/config/systemd/user/*.timer \
+    "${INCLUDES}/etc/systemd/user/"
+ln -sfn ../linuxium-wallpaper-rotator.timer \
+    "${INCLUDES}/etc/systemd/user/default.target.wants/linuxium-wallpaper-rotator.timer"
 
 echo "==> Copying wallpapers"
 install -m 0644 "${ROOT}"/assets/wallpapers/*.png \

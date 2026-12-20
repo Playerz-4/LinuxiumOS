@@ -33,6 +33,7 @@ while IFS= read -r file; do
 done < <(
     find "${ROOT}/scripts" -name '*.sh' -type f | sort
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
+    printf '%s\n' "${ROOT}/config/cli/linuxium" "${ROOT}/config/motd/50-linuxium"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -93,8 +94,13 @@ REQUIRED_FILES=(
     "config/linuxium.yml"
     "config/os-release"
     "config/dconf/00-linuxium"
+    "config/dconf/01-linuxium-terminal"
     "config/gnome-background-properties/linuxium.xml"
     "config/grub/grub-defaults.cfg"
+    "config/cli/linuxium"
+    "config/motd/50-linuxium"
+    "config/systemd/user/linuxium-wallpaper-rotator.service"
+    "config/systemd/user/linuxium-wallpaper-rotator.timer"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
@@ -124,6 +130,8 @@ EXECUTABLES=(
     "scripts/install-branding.sh"
     "scripts/render-boot-preview.sh"
     "scripts/generate-theme-assets.sh"
+    "config/cli/linuxium"
+    "config/motd/50-linuxium"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"

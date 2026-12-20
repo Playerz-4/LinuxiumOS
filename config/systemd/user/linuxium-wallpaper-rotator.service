@@ -1,0 +1,7 @@
+[Unit]
+Description=Linuxium wallpaper rotation (Lynx scenes)
+Documentation=https://github.com/Playerz-4/LinuxiumOS
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/linuxium wallpaper rotate

@@ -3,9 +3,9 @@
 ![Linuxium mascot](assets/mascot/linuxium-mascot-1024.png)
 
 **Linuxium** is a Debian-based Linux distribution that ships the **GNOME**
-desktop, wears the **Linuxium penguin as its boot logo**, and boots with an
-**Ubuntu-style splash screen** — night-navy background, mascot centred, five
-progress dots below.
+desktop, wears **Lynx — the Linuxium penguin — as its boot logo**, and boots
+with an **Ubuntu-style splash screen** — night-navy background, mascot
+centred, five progress dots below.
 
 ![Linuxium boot screen](docs/boot-preview.png)
 
@@ -15,8 +15,8 @@ progress dots below.
   exactly as you expect.
 - **GNOME desktop** — `task-gnome-desktop` + GDM, with Linuxium defaults
   (wallpaper, favourite apps) via dconf.
-- **Mascot boot logo** — the penguin appears on the GRUB menu background
-  and as the Plymouth splash logo.
+- **Mascot boot logo** — Lynx, the penguin, appears on the GRUB menu
+  background and as the Plymouth splash logo.
 - **Ubuntu-style booting screen** — the splash is adapted from Ubuntu's
   `ubuntu-logo` Plymouth theme: centred logo, five-dot progress indicator,
   boot messages, fsck status line and passphrase prompt support.
@@ -24,6 +24,31 @@ progress dots below.
   `/usr/share/backgrounds/linuxium` and registered with GNOME Settings.
 - **Everything as code** — build manifest in YAML, all actions as shell
   scripts, CI as GitHub Actions.
+
+## Unique features
+
+- **`linuxium` CLI** — Lynx in your terminal, pure POSIX sh with zero
+  dependencies:
+  - `linuxium` / `linuxium fetch` — ASCII Lynx banner plus OS, kernel,
+    GNOME, uptime, splash theme and package count
+  - `linuxium wallpaper list|next|prev|random|set <name>` — cycle the six
+    shipped scenes (updates background *and* lock screen)
+  - `linuxium doctor` — ✓/✗ health check of every piece of branding
+    (os-release, splash, GRUB, dconf, CLI, banner, rotator)
+  - `linuxium splash` — current Plymouth status and rebuild command
+  - `linuxium tip` — a random tip, signed by Lynx
+- **Lynx greets you at login** — `/etc/update-motd.d/50-linuxium` draws the
+  ASCII penguin with the OS name on every local or SSH terminal login.
+- **Wallpaper rotator** — a systemd *user* timer
+  (`linuxium-wallpaper-rotator.timer`, enabled by default) switches to the
+  next Lynx scene every 30 minutes.
+- **Branded terminal** — GNOME Terminal defaults to the "Linuxium" profile:
+  navy background, blue accents, GitHub-dark palette, 10 000 lines of
+  scrollback — set through system dconf defaults.
+- **Blue GNOME accent** — `accent-color='blue'` matches the mascot on
+  GNOME 47+ (harmlessly ignored on older versions).
+- **Live session identity** — the live environment boots with
+  `hostname=linuxium username=linuxium` instead of generic Debian defaults.
 
 ## Boot screens
 

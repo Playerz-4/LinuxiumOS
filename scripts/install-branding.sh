@@ -40,10 +40,22 @@ echo "==> Installing mascot icon"
 install -D -m 0644 "${ROOT}/assets/mascot/linuxium-mascot-1024.png" \
     /usr/share/pixmaps/linuxium.png
 
+echo "==> Installing linuxium CLI, login banner and wallpaper rotator"
+install -D -m 0755 "${ROOT}/config/cli/linuxium" /usr/bin/linuxium
+install -D -m 0755 "${ROOT}/config/motd/50-linuxium" /etc/update-motd.d/50-linuxium
+mkdir -p /etc/systemd/user/default.target.wants
+install -m 0644 "${ROOT}"/config/systemd/user/*.service \
+    "${ROOT}"/config/systemd/user/*.timer \
+    /etc/systemd/user/
+ln -sfn ../linuxium-wallpaper-rotator.timer \
+    /etc/systemd/user/default.target.wants/linuxium-wallpaper-rotator.timer
+
 echo "==> Installing GNOME system defaults (dconf)"
 mkdir -p /etc/dconf/db/local.d
 install -m 0644 "${ROOT}/config/dconf/00-linuxium" \
     /etc/dconf/db/local.d/00-linuxium
+install -m 0644 "${ROOT}/config/dconf/01-linuxium-terminal" \
+    /etc/dconf/db/local.d/01-linuxium-terminal
 if command -v dconf >/dev/null 2>&1; then
     dconf update
 else

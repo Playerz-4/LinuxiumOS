@@ -1,0 +1,17 @@
+# Linuxium GNOME Terminal profile — installed by scripts/sync-includes.sh
+# into /etc/dconf/db/local.d/ (compiled by `dconf update`). Makes the
+# "Linuxium" navy/blue profile the default for every user.
+
+[org/gnome/terminal/legacy/profiles:]
+list=['7f3a9c2e-1b5d-4e8f-9a6c-2d4e8f1a7b3c']
+default='7f3a9c2e-1b5d-4e8f-9a6c-2d4e8f1a7b3c'
+
+[org/gnome/terminal/legacy/profiles:/:7f3a9c2e-1b5d-4e8f-9a6c-2d4e8f1a7b3c]
+visible-name='Linuxium'
+use-theme-colors=false
+background-color='#0d1f45'
+foreground-color='#e8eefc'
+bold-color='#ffffff'
+bold-is-bright=true
+palette=['#0d1f45', '#ff7b72', '#3fb950', '#d29922', '#58a6ff', '#bc8cff', '#39c5cf', '#b1bac4', '#6e7681', '#ffa198', '#56d364', '#e3b341', '#79c0ff', '#d2a8ff', '#56d4dd', '#ffffff']
+scrollback-lines=10000
