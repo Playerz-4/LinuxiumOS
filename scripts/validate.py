@@ -137,7 +137,7 @@ def check_workflows(documents: dict[Path, object]) -> None:
 
 
 def check_python_files() -> None:
-    """Every Python file (validate.py, the Linuxium Settings app) must compile."""
+    """Every Python file (validate.py) must compile."""
     checked = 0
     for path in sorted(ROOT.rglob("*.py")):
         if any(part in {".git", "chroot", "cache", "build", "venv"}
