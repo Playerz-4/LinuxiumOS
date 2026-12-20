@@ -1,0 +1,25 @@
+#!/bin/sh
+# /etc/update-motd.d/50-linuxium — Lynx greets you at every login.
+# Runs via Debian's pam_motd/update-motd.d mechanism (also on SSH).
+
+set -u
+
+pretty_name="Linuxium"
+if [ -r /etc/os-release ]; then
+    pretty_name="$(sed -n 's/^PRETTY_NAME=//p' /etc/os-release | head -n 1 | sed -e 's/^"//' -e 's/"$//')"
+    [ -n "${pretty_name}" ] || pretty_name="Linuxium"
+fi
+
+printf '\n'
+cat <<'EOF'
+        .--.
+       |o_o |
+       |:_/ |
+      //   \ \
+     (|     | )
+    /'\_   _/`\
+    \___)=(___/
+EOF
+printf '   %s — Lynx, the Linuxium penguin\n' "${pretty_name}"
+printf '   Try: linuxium fetch · linuxium wallpaper next · linuxium doctor\n'
+printf '\n'

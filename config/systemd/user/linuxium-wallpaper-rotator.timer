@@ -1,0 +1,12 @@
+[Unit]
+Description=Rotate the Linuxium wallpaper every 30 minutes
+Documentation=https://github.com/Playerz-4/LinuxiumOS
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+AccuracySec=1min
+Persistent=false
+
+[Install]
+WantedBy=default.target

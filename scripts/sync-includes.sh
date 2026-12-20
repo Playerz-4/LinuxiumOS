@@ -61,6 +61,29 @@ install -m 0644 "${ROOT}/config/gnome-background-properties/linuxium.xml" \
 install -m 0644 "${ROOT}/config/grub/grub-defaults.cfg" \
     "${INCLUDES}/etc/default/grub.d/99-linuxium.cfg"
 
+echo "==> Installing linuxium CLI, settings app and feature helper"
+install -D -m 0755 "${ROOT}/config/cli/linuxium" "${INCLUDES}/usr/bin/linuxium"
+install -D -m 0755 "${ROOT}/config/settings/linuxium-settings.py" \
+    "${INCLUDES}/usr/bin/linuxium-settings"
+install -D -m 0755 "${ROOT}/config/helper/linuxium-feature" \
+    "${INCLUDES}/usr/libexec/linuxium-feature"
+install -D -m 0644 "${ROOT}/config/desktop/linuxium-settings.desktop" \
+    "${INCLUDES}/usr/share/applications/linuxium-settings.desktop"
+
+# Feature defaults on a fresh image: EVERYTHING DISABLED.
+#  - login banner ships as *.disabled (run-parts ignores dotted names)
+#  - linuxium command refuses to run while this flag exists
+#  - wallpaper rotator units installed but not enabled
+echo "==> Installing features in their default (disabled) state"
+install -D -m 0755 "${ROOT}/config/motd/50-linuxium" \
+    "${INCLUDES}/etc/update-motd.d/50-linuxium.disabled"
+mkdir -p "${INCLUDES}/etc/linuxium"
+: > "${INCLUDES}/etc/linuxium/cli.disabled"
+mkdir -p "${INCLUDES}/etc/systemd/user"
+install -m 0644 "${ROOT}"/config/systemd/user/*.service \
+    "${ROOT}"/config/systemd/user/*.timer \
+    "${INCLUDES}/etc/systemd/user/"
+
 echo "==> Copying wallpapers"
 install -m 0644 "${ROOT}"/assets/wallpapers/*.png \
     "${INCLUDES}/usr/share/backgrounds/linuxium/"

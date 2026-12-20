@@ -33,6 +33,8 @@ while IFS= read -r file; do
 done < <(
     find "${ROOT}/scripts" -name '*.sh' -type f | sort
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
+    printf '%s\n' "${ROOT}/config/cli/linuxium" "${ROOT}/config/motd/50-linuxium" \
+        "${ROOT}/config/helper/linuxium-feature"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -95,6 +97,13 @@ REQUIRED_FILES=(
     "config/dconf/00-linuxium"
     "config/gnome-background-properties/linuxium.xml"
     "config/grub/grub-defaults.cfg"
+    "config/helper/linuxium-feature"
+    "config/cli/linuxium"
+    "config/motd/50-linuxium"
+    "config/settings/linuxium-settings.py"
+    "config/desktop/linuxium-settings.desktop"
+    "config/systemd/user/linuxium-wallpaper-rotator.service"
+    "config/systemd/user/linuxium-wallpaper-rotator.timer"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
@@ -124,6 +133,10 @@ EXECUTABLES=(
     "scripts/install-branding.sh"
     "scripts/render-boot-preview.sh"
     "scripts/generate-theme-assets.sh"
+    "config/cli/linuxium"
+    "config/motd/50-linuxium"
+    "config/settings/linuxium-settings.py"
+    "config/helper/linuxium-feature"
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
