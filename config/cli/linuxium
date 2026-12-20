@@ -7,6 +7,9 @@
 #   linuxium                 show the fetch screen (default)
 #   linuxium fetch           same as above
 #   linuxium wallpaper ...   list/set/rotate the Linuxium wallpapers
+#   linuxium wallpaper rotator on|off|status
+#                            manage the wallpaper rotator (off by default;
+#                            also available in the Linuxium Settings app)
 #   linuxium splash          show the boot splash status
 #   linuxium doctor          check that all Linuxium branding is intact
 #   linuxium tip             a random tip about your system
@@ -186,8 +189,36 @@ cmd_wallpaper() {
         esac
         set_wallpaper "$pick"
         ;;
+    rotator)
+        # Manage the wallpaper rotator timer (opt-in; off by default).
+        action="${2:-status}"
+        command -v systemctl >/dev/null 2>&1 || die "systemctl not found"
+        case "$action" in
+        on)
+            out="$(timeout 10 systemctl --user enable --now \
+                linuxium-wallpaper-rotator.timer 2>&1)" \
+                || die "could not enable the rotator: ${out}"
+            printf 'Wallpaper rotator enabled — switching every 30 minutes.\n'
+            printf 'Change the interval in Linuxium Settings.\n'
+            ;;
+        off)
+            out="$(timeout 10 systemctl --user disable --now \
+                linuxium-wallpaper-rotator.timer 2>&1)" \
+                || die "could not disable the rotator: ${out}"
+            printf 'Wallpaper rotator disabled.\n'
+            ;;
+        status)
+            state="$(timeout 5 systemctl --user is-enabled \
+                linuxium-wallpaper-rotator.timer 2>/dev/null || true)"
+            printf 'Wallpaper rotator: %s\n' "${state:-unknown}"
+            ;;
+        *)
+            die "usage: linuxium wallpaper rotator on|off|status"
+            ;;
+        esac
+        ;;
     *)
-        die "unknown wallpaper command: $sub (list|current|set|next|prev|random|rotate)"
+        die "unknown wallpaper command: $sub (list|current|set|next|prev|random|rotate|rotator)"
         ;;
     esac
 }
@@ -240,8 +271,17 @@ cmd_doctor() {
     check "GRUB defaults installed" grub_themed
     check "GNOME defaults compiled (dconf)" test -f /etc/dconf/db/local.db
     check "linuxium CLI installed" test -x /usr/bin/linuxium
+    check "Linuxium Settings installed" test -x /usr/bin/linuxium-settings
     check "login banner installed" test -x /etc/update-motd.d/50-linuxium
-    check "wallpaper rotator enabled" test -e /etc/systemd/user/default.target.wants/linuxium-wallpaper-rotator.timer
+    check "wallpaper rotator installed" \
+        test -f /etc/systemd/user/linuxium-wallpaper-rotator.timer
+
+    if [ "$failures" -eq 0 ]; then
+        rotator_state="$(timeout 5 systemctl --user is-enabled \
+            linuxium-wallpaper-rotator.timer 2>/dev/null || true)"
+        printf '  ℹ wallpaper rotator: %s (opt-in — Linuxium Settings)\n' \
+            "${rotator_state:-unknown}"
+    fi
 
     if [ "$failures" -gt 0 ]; then
         printf '\n%d check(s) failed.\n' "$failures"
@@ -277,6 +317,9 @@ Usage:
   linuxium wallpaper list  show wallpapers (* marks the current one)
   linuxium wallpaper next  cycle to the next wallpaper (prev, random too)
   linuxium wallpaper set <name>
+  linuxium wallpaper rotator on|off|status
+                           wallpaper rotator is OFF by default; toggle it
+                           here or in the Linuxium Settings app
   linuxium splash          show the Plymouth boot splash status
   linuxium doctor          check that all Linuxium branding is intact
   linuxium tip             a random tip

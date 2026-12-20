@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Linuxium Settings
+GenericName=System Settings
+Comment=Wallpaper rotation and other Linuxium options
+Exec=/usr/bin/linuxium-settings
+Icon=linuxium
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;GNOME;GTK;
+Keywords=wallpaper;rotate;rotator;linuxium;lynx;penguin;
+StartupNotify=true

@@ -63,16 +63,20 @@ install -m 0644 "${ROOT}/config/gnome-background-properties/linuxium.xml" \
 install -m 0644 "${ROOT}/config/grub/grub-defaults.cfg" \
     "${INCLUDES}/etc/default/grub.d/99-linuxium.cfg"
 
-echo "==> Installing linuxium CLI, login banner and wallpaper rotator"
+echo "==> Installing linuxium CLI, login banner and settings app"
 install -D -m 0755 "${ROOT}/config/cli/linuxium" "${INCLUDES}/usr/bin/linuxium"
+install -D -m 0755 "${ROOT}/config/settings/linuxium-settings.py" \
+    "${INCLUDES}/usr/bin/linuxium-settings"
+install -D -m 0644 "${ROOT}/config/desktop/linuxium-settings.desktop" \
+    "${INCLUDES}/usr/share/applications/linuxium-settings.desktop"
 install -D -m 0755 "${ROOT}/config/motd/50-linuxium" \
     "${INCLUDES}/etc/update-motd.d/50-linuxium"
-mkdir -p "${INCLUDES}/etc/systemd/user/default.target.wants"
+# Wallpaper rotator: units are installed but NOT enabled by default —
+# users opt in from Linuxium Settings or `linuxium wallpaper rotator on`.
+mkdir -p "${INCLUDES}/etc/systemd/user"
 install -m 0644 "${ROOT}"/config/systemd/user/*.service \
     "${ROOT}"/config/systemd/user/*.timer \
     "${INCLUDES}/etc/systemd/user/"
-ln -sfn ../linuxium-wallpaper-rotator.timer \
-    "${INCLUDES}/etc/systemd/user/default.target.wants/linuxium-wallpaper-rotator.timer"
 
 echo "==> Copying wallpapers"
 install -m 0644 "${ROOT}"/assets/wallpapers/*.png \

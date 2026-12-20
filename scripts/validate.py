@@ -136,6 +136,22 @@ def check_workflows(documents: dict[Path, object]) -> None:
         ok(f"workflow scripts exist ({len(referenced)} referenced)")
 
 
+def check_python_files() -> None:
+    """Every Python file (validate.py, the Linuxium Settings app) must compile."""
+    checked = 0
+    for path in sorted(ROOT.rglob("*.py")):
+        if any(part in {".git", "chroot", "cache", "build", "venv"}
+               for part in path.parts):
+            continue
+        try:
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
+        except SyntaxError as exc:
+            fail(f"{path.relative_to(ROOT)}: Python syntax error: {exc}")
+        checked += 1
+    if checked:
+        ok(f"{checked} Python files compile")
+
+
 def check_plymouth_descriptor() -> None:
     descriptor = ROOT / "plymouth" / "linuxium" / "linuxium.plymouth"
     if not descriptor.is_file():
@@ -196,6 +212,7 @@ def main() -> int:
 
     check_manifest(documents)
     check_workflows(documents)
+    check_python_files()
     check_plymouth_descriptor()
     check_wallpaper_xml()
 

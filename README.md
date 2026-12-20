@@ -39,9 +39,14 @@ centred, five progress dots below.
   - `linuxium tip` — a random tip, signed by Lynx
 - **Lynx greets you at login** — `/etc/update-motd.d/50-linuxium` draws the
   ASCII penguin with the OS name on every local or SSH terminal login.
-- **Wallpaper rotator** — a systemd *user* timer
-  (`linuxium-wallpaper-rotator.timer`, enabled by default) switches to the
-  next Lynx scene every 30 minutes.
+- **Wallpaper rotator (opt-in)** — a systemd *user* timer
+  (`linuxium-wallpaper-rotator.timer`) that switches to the next Lynx scene
+  every 30 minutes (15/30/60 selectable). **Off by default**: turn it on
+  from **Linuxium Settings** in the app grid, or run
+  `linuxium wallpaper rotator on`.
+- **Linuxium Settings** — a small GTK app (app grid → *Linuxium Settings*)
+  for the options GNOME doesn't ship: the wallpaper-rotator toggle and
+  interval, plus a shortcut to the Background panel.
 - **Branded terminal** — GNOME Terminal defaults to the "Linuxium" profile:
   navy background, blue accents, GitHub-dark palette, 10 000 lines of
   scrollback — set through system dconf defaults.
