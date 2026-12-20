@@ -1,0 +1,6 @@
+#!/bin/sh
+# live-build auto/build — actual build step, invoked by `lb build`.
+
+set -e
+
+lb build noauto "$@"

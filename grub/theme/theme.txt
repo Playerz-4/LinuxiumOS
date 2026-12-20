@@ -1,0 +1,41 @@
+# Linuxium GRUB theme
+# Mascot logo rendered from assets/mascot/linuxium-mascot-1024.png;
+# fonts intentionally omitted so GRUB falls back to its bundled font.
+
+title-text: "Linuxium"
+title-color: "#e8eefc"
+desktop-image: "background.png"
+desktop-color: "#0d1f45"
+
++ boot_menu {
+  left = 30%
+  top = 62%
+  width = 40%
+  height = 30%
+  item_height = 56
+  item_spacing = 8
+  item_padding = 4
+  item_icon_space = 14
+  item_color = "#c9d4ea"
+  selected_item_color = "#ffffff"
+  selected_item_pixmap_style = "selected_item_*.png"
+}
+
++ label {
+  left = 0
+  top = 95%
+  width = 100%
+  align = "center"
+  color = "#8fa6c9"
+  text = "Linuxium 1.0 (Penguin) · Debian-based · GNOME"
+}
+
++ label {
+  left = 0
+  top = 88%
+  width = 100%
+  align = "center"
+  id = "__timeout__"
+  color = "#8fa6c9"
+  text = "Booting in %d seconds"
+}

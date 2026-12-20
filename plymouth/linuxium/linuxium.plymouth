@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Linuxium
+Description=Linuxium boot splash: the penguin mascot with Ubuntu-style progress dots
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/linuxium
+ScriptFile=/usr/share/plymouth/themes/linuxium/linuxium.script

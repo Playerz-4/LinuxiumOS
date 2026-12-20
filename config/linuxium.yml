@@ -1,0 +1,55 @@
+# LinuxiumOS build manifest — the single source of truth for the ISO
+# build, the branding installers and CI. Read by:
+#
+#   live-build/auto/config       (distribution, ISO metadata)
+#   scripts/build-iso.sh         (version, output name)
+#   scripts/sync-includes.sh     (package list)
+#   scripts/validate.sh          (schema checks)
+#
+# Keep every key name unique; scripts grep for them by name.
+
+name: Linuxium
+version: "1.0"
+codename: Penguin
+summary: A Debian-based Linux distribution with GNOME and the Linuxium penguin.
+
+base:
+  distribution: trixie          # Debian codename the ISO is built from
+  mode: debian
+  mirror: http://deb.debian.org/debian
+  archive_areas: main contrib non-free-firmware
+
+desktop:
+  environment: gnome
+  session: gnome
+  display_manager: gdm3
+
+iso:
+  application: Linuxium
+  publisher: LinuxiumOS contributors
+  volume: LINUXIUM
+  image_name: linuxium
+  debian_installer: live        # adds the "Install Linuxium" boot entry
+  bootappend_live: boot=live components quiet splash noeject
+
+branding:
+  mascot: assets/mascot/linuxium-mascot-1024.png
+  plymouth_theme: linuxium
+  grub_theme: linuxium
+  default_wallpaper: linuxium-starry-night.png
+  wallpapers_dir: assets/wallpapers
+  background_color_top: "#0d1f45"
+  background_color_bottom: "#051029"
+  accent_color: "#1f5cff"
+
+# Installed into the live image via scripts/sync-includes.sh, which
+# generates live-build/config/package-lists/linuxium.list.chroot.
+packages:
+  gnome:
+    - task-gnome-desktop
+    - gnome-core
+    - gnome-software
+    - network-manager-gnome
+    - firefox-esr
+    - plymouth
+    - fonts-noto-color-emoji

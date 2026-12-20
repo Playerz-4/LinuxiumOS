@@ -1,0 +1,77 @@
+#!/bin/sh
+# live-build auto/config — generates live-build/config/build from the
+# Linuxium manifest (config/linuxium.yml). Invoked by `lb config`.
+
+set -e
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+MANIFEST="${HERE}/../config/linuxium.yml"
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "error: python3 is required to read ${MANIFEST}" >&2
+    exit 1
+fi
+
+# Emit shell assignments from the manifest (single source of truth).
+eval "$(python3 - "$MANIFEST" <<'PY'
+import shlex
+import sys
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("error: python3-yaml is required (apt-get install python3-yaml)")
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    manifest = yaml.safe_load(handle)
+
+def emit(name, value):
+    print(f"{name}={shlex.quote(str(value))}")
+
+emit("LINUXIUM_DIST", manifest["base"]["distribution"])
+emit("LINUXIUM_MODE", manifest["base"].get("mode", "debian"))
+emit("LINUXIUM_MIRROR", manifest["base"]["mirror"])
+emit("LINUXIUM_ARCHIVE_AREAS", manifest["base"]["archive_areas"])
+emit("LINUXIUM_ISO_APPLICATION", manifest["iso"]["application"])
+emit("LINUXIUM_ISO_PUBLISHER", manifest["iso"]["publisher"])
+emit("LINUXIUM_ISO_VOLUME", manifest["iso"]["volume"])
+emit("LINUXIUM_ISO_IMAGE_NAME", manifest["iso"]["image_name"])
+emit("LINUXIUM_ISO_INSTALLER", manifest["iso"]["debian_installer"])
+emit("LINUXIUM_ISO_BOOTAPPEND", manifest["iso"]["bootappend_live"])
+PY
+)"
+
+# Older debootstrap/live-build packages may not know a brand-new Debian
+# codename yet; fall back to sid for the bootstrap script and the
+# debian-cd installer data (same trick used by Kali's live-build config).
+DEBOOTSTRAP_SCRIPTS="${DEBOOTSTRAP_SCRIPTS:-/usr/share/debootstrap/scripts}"
+if [ -d "${DEBOOTSTRAP_SCRIPTS}" ] && [ ! -e "${DEBOOTSTRAP_SCRIPTS}/${LINUXIUM_DIST}" ] \
+    && [ -e "${DEBOOTSTRAP_SCRIPTS}/sid" ]; then
+    ln -sf sid "${DEBOOTSTRAP_SCRIPTS}/${LINUXIUM_DIST}" 2>/dev/null || true
+fi
+LIVE_BUILD_DATA="${LIVE_BUILD:-/usr/share/live/build}"
+if [ -d "${LIVE_BUILD_DATA}/data/debian-cd" ] \
+    && [ ! -e "${LIVE_BUILD_DATA}/data/debian-cd/${LINUXIUM_DIST}" ]; then
+    ln -sf sid "${LIVE_BUILD_DATA}/data/debian-cd/${LINUXIUM_DIST}" 2>/dev/null || true
+fi
+
+lb config noauto \
+    --architectures amd64 \
+    --mode "${LINUXIUM_MODE}" \
+    --distribution "${LINUXIUM_DIST}" \
+    --archive-areas "${LINUXIUM_ARCHIVE_AREAS}" \
+    --binary-images iso-hybrid \
+    --debian-installer "${LINUXIUM_ISO_INSTALLER}" \
+    --mirror-bootstrap "${LINUXIUM_MIRROR}" \
+    --mirror-chroot "${LINUXIUM_MIRROR}" \
+    --mirror-binary "${LINUXIUM_MIRROR}" \
+    --firmware-binary true \
+    --firmware-chroot true \
+    --apt-recommends true \
+    --source false \
+    --iso-application "${LINUXIUM_ISO_APPLICATION}" \
+    --iso-publisher "${LINUXIUM_ISO_PUBLISHER}" \
+    --iso-volume "${LINUXIUM_ISO_VOLUME}" \
+    --image-name "${LINUXIUM_ISO_IMAGE_NAME}" \
+    --bootappend-live "${LINUXIUM_ISO_BOOTAPPEND}" \
+    "$@"

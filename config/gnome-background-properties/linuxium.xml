@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper>
+    <name>Linuxium Starry Night</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-starry-night.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#0d1f45</pcolor>
+    <scolor>#051029</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Linuxium Snowy Forest</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-snowy-forest.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#a9c7ee</pcolor>
+    <scolor>#dce9fa</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Linuxium Snowball Fight</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-snowball-fight.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#b7d2f2</pcolor>
+    <scolor>#e8f1fc</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Linuxium Moonlit Night</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-night-square.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#16305e</pcolor>
+    <scolor>#274a86</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Linuxium Oak</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-oak.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#8fd0a8</pcolor>
+    <scolor>#cfe9db</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Linuxium Autumn Days</name>
+    <filename>/usr/share/backgrounds/linuxium/linuxium-autumn-days.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#d98a4a</pcolor>
+    <scolor>#f2cfa8</scolor>
+  </wallpaper>
+</wallpapers>

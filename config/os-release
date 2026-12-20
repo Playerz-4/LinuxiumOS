@@ -1,0 +1,13 @@
+NAME="Linuxium"
+VERSION="1.0 (Penguin)"
+ID=linuxium
+ID_LIKE=debian
+PRETTY_NAME="Linuxium 1.0 (Penguin)"
+HOME_URL="https://github.com/Playerz-4/LinuxiumOS"
+SUPPORT_URL="https://github.com/Playerz-4/LinuxiumOS/issues"
+BUG_REPORT_URL="https://github.com/Playerz-4/LinuxiumOS/issues"
+PRIVACY_POLICY_URL=""
+VERSION_ID="1.0"
+VERSION_CODENAME=penguin
+DEBIAN_CODENAME=trixie
+LOGO=linuxium-mascot
