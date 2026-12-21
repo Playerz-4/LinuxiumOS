@@ -71,6 +71,32 @@ if ! grep -q -- '--image-name' <<<"${LB_HELP}" \
     fi
 fi
 
+# live-build runs debootstrap with --force-check-gpg (LB_APT_SECURE=true
+# by default), which requires /usr/share/keyrings/debian-archive-keyring.gpg
+# on the host, holding the current Debian archive keys. Ubuntu does not
+# ship that file, so debootstrap aborts with
+# "Keyring-based check was requested; aborting accordingly".
+# Install Debian's current keyring package straight from the pool.
+if [ ! -e /usr/share/keyrings/debian-archive-keyring.gpg ]; then
+    echo "==> Installing Debian's archive keyring (required by debootstrap)"
+    DAR_POOL="https://deb.debian.org/debian/pool/main/d/debian-archive-keyring/"
+    DAR_DEB="$(curl -fsSL "${DAR_POOL}" \
+        | grep -oE 'debian-archive-keyring_[0-9][^"<]*_all\.deb' | sort -Vu | tail -n1 || true)"
+    if [ -z "${DAR_DEB}" ]; then
+        echo "error: could not determine Debian's archive keyring package" >&2
+        exit 1
+    fi
+    echo "    downloading ${DAR_DEB}"
+    curl -fsSL -o /tmp/debian-archive-keyring.deb "${DAR_POOL}${DAR_DEB}"
+    "${SUDO[@]}" apt-get install -y --allow-downgrades /tmp/debian-archive-keyring.deb
+
+    if [ ! -e /usr/share/keyrings/debian-archive-keyring.gpg ]; then
+        echo "error: ${DAR_DEB} did not provide" >&2
+        echo "       /usr/share/keyrings/debian-archive-keyring.gpg" >&2
+        exit 1
+    fi
+fi
+
 echo "==> Installing validation tooling (best effort)"
 "${SUDO[@]}" apt-get install -y --no-install-recommends shellcheck \
     || echo "warning: shellcheck unavailable; validate.sh will skip it"
