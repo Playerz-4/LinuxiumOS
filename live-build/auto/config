@@ -5,7 +5,8 @@
 set -e
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-MANIFEST="${HERE}/../config/linuxium.yml"
+# auto/ lives in live-build/, the manifest at the repository root.
+MANIFEST="${HERE}/../../config/linuxium.yml"
 
 if ! command -v python3 >/dev/null 2>&1; then
     echo "error: python3 is required to read ${MANIFEST}" >&2
@@ -13,7 +14,10 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 # Emit shell assignments from the manifest (single source of truth).
-eval "$(python3 - "$MANIFEST" <<'PY'
+# Capture the output first: with `set -e`, a failing python here-doc must
+# abort the script instead of evaluating an empty string and handing
+# empty values to `lb config`.
+LINUXIUM_ENV="$(python3 - "$MANIFEST" <<'PY'
 import shlex
 import sys
 
@@ -45,6 +49,7 @@ emit("LINUXIUM_ISO_INSTALLER",
 emit("LINUXIUM_ISO_BOOTAPPEND", manifest["iso"]["bootappend_live"])
 PY
 )"
+eval "${LINUXIUM_ENV}"
 
 # Older debootstrap/live-build packages may not know a brand-new Debian
 # codename yet; fall back to sid for the bootstrap script (same trick used
