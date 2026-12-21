@@ -5,15 +5,15 @@
 set -e
 
 # 1. Select the Linuxium Plymouth splash and rebuild the initramfs so
-#    the mascot logo + Ubuntu-style dots show while booting.
-if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-    if ! plymouth-set-default-theme -R linuxium; then
-        plymouth-set-default-theme linuxium || true
-        update-initramfs -u || true
-    fi
-else
-    echo "plymouth-set-default-theme not available; skipping splash setup" >&2
+#    the mascot logo + Ubuntu-style dots show while booting. Neither
+#    step is guarded: a failure must fail the build rather than
+#    silently ship the default Debian splash.
+if ! command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    echo "error: plymouth-set-default-theme missing (plymouth not installed?)" >&2
+    exit 1
 fi
+plymouth-set-default-theme linuxium
+update-initramfs -u
 
 # 2. Compile the dconf system defaults (wallpaper, favourites).
 if command -v dconf >/dev/null 2>&1; then

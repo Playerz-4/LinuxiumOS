@@ -26,7 +26,7 @@ strings:
     shortProductName:    Linuxium
     version:             1.0
     shortVersion:        1.0
-    versionedName:       Linuxium 1.0 "Penguin"
+    versionedName:       Linuxium 1.0 "Lambada"
     shortVersionedName:  Linuxium 1.0
     bootloaderEntryName: Linuxium
     productUrl:          https://github.com/Playerz-4/LinuxiumOS

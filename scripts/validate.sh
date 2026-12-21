@@ -35,7 +35,6 @@ done < <(
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
     printf '%s\n' "${ROOT}/config/neofetch/neofetch" \
         "${ROOT}/config/neofetch/config.conf"
-    printf '%s\n' "${ROOT}/config/installer/linuxium-installer"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -62,7 +61,7 @@ if ! python3 "${ROOT}/scripts/validate.py" "${ROOT}"; then
     FAILURES=$((FAILURES + 1))
 fi
 
-echo "==> 5/6 Required files"
+echo "==> 5/6 Required files + boot menus"
 REQUIRED_FILES=(
     "assets/mascot/linuxium-mascot-1024.png"
     "assets/wallpapers/linuxium-starry-night.png"
@@ -108,15 +107,14 @@ REQUIRED_FILES=(
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
-    "live-build/config/bootloaders/grub-pc/grub.cfg"
-    "live-build/config/bootloaders/syslinux_common/menu.cfg"
-    "live-build/config/bootloaders/syslinux_common/linuxium-install.cfg"
+    "live-build/config/bootloaders/grub-pc/config.cfg"
+    "live-build/config/bootloaders/grub-pc/theme.cfg"
     "config/calamares/settings.conf"
     "config/calamares/branding/linuxium/branding.desc"
     "config/calamares/modules/packages.conf"
-    "config/installer/linuxium-installer"
-    "config/installer/linuxium-installer.desktop"
     "config/installer/calamares-install-debian.desktop"
+    "config/installer/49-linuxium-live-installer.rules"
+    "config/installer/fstab"
     ".github/workflows/ci.yml"
     ".github/workflows/build-iso.yml"
     ".github/workflows/release.yml"
@@ -129,6 +127,15 @@ for rel in "${REQUIRED_FILES[@]}"; do
     fi
 done
 pass "${#REQUIRED_FILES[@]} required files present"
+
+# The installer opens from the desktop only: no boot menu may offer an
+# installer entry anymore (regression guard for the removed overrides).
+if grep -rqs -e "linuxium-installer" -e "install_start" -e "Install Linuxium" \
+    "${ROOT}/live-build/config/bootloaders"; then
+    fail "bootloader configs still reference an installer entry"
+else
+    pass "boot menus carry no installer entry"
+fi
 
 echo "==> 6/6 Executable bits"
 EXECUTABLES=(
@@ -144,7 +151,6 @@ EXECUTABLES=(
     "scripts/generate-theme-assets.sh"
     "scripts/generate-neofetch-ascii.sh"
     "config/neofetch/neofetch"
-    "config/installer/linuxium-installer"
     "third_party/neofetch/neofetch"
     "live-build/auto/config"
     "live-build/auto/build"

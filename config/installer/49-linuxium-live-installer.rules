@@ -1,0 +1,15 @@
+// Passwordless Calamares for the live session's user only.
+//
+// Debian's calamares-install-debian wrapper escalates with pkexec. A
+// freshly booted live system has an auto-login user with no password
+// set, so the polkit authentication dialog cannot be satisfied and the
+// installer would never open. Grant the exec action for /usr/bin/calamares
+// to the live user in a local, active session — nothing else.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.exec" &&
+        action.lookup("program") == "/usr/bin/calamares" &&
+        subject.user == "linuxium" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

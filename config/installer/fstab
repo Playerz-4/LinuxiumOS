@@ -1,0 +1,8 @@
+# /etc/fstab: static file system information (live image).
+#
+# live-build leaves a stale fstab behind that confuses Calamares'
+# partition module; Debian's calamares-install-debian wrapper moves it
+# aside at runtime. Shipping a clean, comment-only fstab fixes the root
+# cause — there is nothing for the installer to trip over.
+#
+# <file system> <mount point> <type> <options> <dump> <pass>

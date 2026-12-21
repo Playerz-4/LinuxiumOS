@@ -3,14 +3,14 @@
 # scripts/install-branding.sh).
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/backgrounds/linuxium/linuxium-starry-night.png'
-picture-uri-dark='file:///usr/share/backgrounds/linuxium/linuxium-starry-night.png'
+picture-uri='file:///usr/share/backgrounds/linuxium/linuxium-oak.png'
+picture-uri-dark='file:///usr/share/backgrounds/linuxium/linuxium-oak.png'
 picture-options='zoom'
 primary-color='#0d1f45'
 secondary-color='#051029'
 
 [org/gnome/desktop/screensaver]
-picture-uri='file:///usr/share/backgrounds/linuxium/linuxium-starry-night.png'
+picture-uri='file:///usr/share/backgrounds/linuxium/linuxium-oak.png'
 
 [org/gnome/shell]
 favorite-apps=['org.gnome.Nautilus.desktop', 'firefox-esr.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Software.desktop']
