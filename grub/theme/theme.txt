@@ -28,7 +28,7 @@ desktop-color: "#0d1f45"
   width = 100%
   align = "center"
   color = "#aebfdd"
-  text = "Linuxium 1.0 (Penguin) · Debian-based · GNOME"
+  text = "Linuxium 1.0 Lambada"
 }
 
 + label {

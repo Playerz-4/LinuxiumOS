@@ -64,7 +64,7 @@ fi
 # If invoked via sudo, refresh the calling user's session settings too.
 if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ]; then
     echo "==> Applying wallpaper for ${SUDO_USER}"
-    WALLPAPER_URI="file:///usr/share/backgrounds/linuxium/linuxium-starry-night.png"
+    WALLPAPER_URI="file:///usr/share/backgrounds/linuxium/linuxium-oak.png"
     sudo -u "${SUDO_USER}" dbus-launch gsettings set \
         org.gnome.desktop.background picture-uri "${WALLPAPER_URI}" \
         2>/dev/null || true
