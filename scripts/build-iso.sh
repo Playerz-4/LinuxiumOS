@@ -29,8 +29,9 @@ command -v lb >/dev/null 2>&1 || {
     exit 1
 }
 
-# Shell assignments from the manifest.
-eval "$(python3 - "$MANIFEST" <<'PY'
+# Shell assignments from the manifest (capture first so a failure here
+# aborts instead of evaluating an empty string under `set -e`).
+LINUXIUM_ENV="$(python3 - "$MANIFEST" <<'PY'
 import shlex
 import sys
 import yaml
@@ -46,6 +47,7 @@ emit("LINUXIUM_VERSION", manifest["version"])
 emit("LINUXIUM_CODENAME", manifest["codename"])
 PY
 )"
+eval "${LINUXIUM_ENV}"
 
 if [ "$(id -u)" -ne 0 ]; then
     if command -v sudo >/dev/null 2>&1; then
