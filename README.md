@@ -24,6 +24,9 @@ centred, five progress dots below.
   `/usr/share/backgrounds/linuxium` and registered with GNOME Settings.
 - **Branded neofetch** — `neofetch` comes preinstalled and draws Lynx
   as its ASCII logo, rendered from the mascot artwork.
+- **Calamares installer** — the boot menu's *Install Linuxium* entry
+  boots straight into the smooth graphical Calamares installer,
+  auto-launched from the live session (debian-installer is gone).
 - **Everything as code** — build manifest in YAML, all actions as shell
   scripts, CI as GitHub Actions.
 - **Live session identity** — the live environment boots with
@@ -43,6 +46,8 @@ config/                     OS configuration (single source of truth)
 ├── os-release              /etc/os-release content
 ├── dconf/00-linuxium       GNOME system defaults (wallpaper, favourites)
 ├── neofetch/               neofetch wrapper, system config, Lynx ASCII logo
+├── calamares/              installer settings, branding, module overlays
+├── installer/              Calamares launcher + desktop entries
 ├── gnome-background-properties/linuxium.xml
 └── grub/grub-defaults.cfg  GRUB drop-in (theme, gfxmode, quiet splash)
 
@@ -57,7 +62,7 @@ third_party/neofetch/       vendored neofetch 7.1.0 (MIT, archived upstream)
 live-build/                 live-build tree for the ISO
 ├── auto/config             lb config, driven by config/linuxium.yml
 ├── auto/build              lb build
-└── config/                 package list, chroot hooks, preseed, includes
+└── config/                 package list, chroot hooks, boot menus, includes
 
 scripts/                    every action, as .sh
 .github/workflows/          every CI/CD action, as .yml

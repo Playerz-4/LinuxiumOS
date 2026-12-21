@@ -35,6 +35,7 @@ done < <(
     printf '%s\n' "${ROOT}/live-build/auto/config" "${ROOT}/live-build/auto/build"
     printf '%s\n' "${ROOT}/config/neofetch/neofetch" \
         "${ROOT}/config/neofetch/config.conf"
+    printf '%s\n' "${ROOT}/config/installer/linuxium-installer"
     find "${ROOT}/live-build/config/hooks" -name '*.hook.chroot' -type f | sort
 )
 for file in "${SYNTAX_LIST[@]}"; do
@@ -107,7 +108,15 @@ REQUIRED_FILES=(
     "live-build/auto/config"
     "live-build/auto/build"
     "live-build/config/hooks/0600-linuxium.hook.chroot"
-    "live-build/config/binary_debian-installer/preseed.cfg"
+    "live-build/config/bootloaders/grub-pc/grub.cfg"
+    "live-build/config/bootloaders/syslinux_common/menu.cfg"
+    "live-build/config/bootloaders/syslinux_common/linuxium-install.cfg"
+    "config/calamares/settings.conf"
+    "config/calamares/branding/linuxium/branding.desc"
+    "config/calamares/modules/packages.conf"
+    "config/installer/linuxium-installer"
+    "config/installer/linuxium-installer.desktop"
+    "config/installer/calamares-install-debian.desktop"
     ".github/workflows/ci.yml"
     ".github/workflows/build-iso.yml"
     ".github/workflows/release.yml"
@@ -135,6 +144,7 @@ EXECUTABLES=(
     "scripts/generate-theme-assets.sh"
     "scripts/generate-neofetch-ascii.sh"
     "config/neofetch/neofetch"
+    "config/installer/linuxium-installer"
     "third_party/neofetch/neofetch"
     "live-build/auto/config"
     "live-build/auto/build"

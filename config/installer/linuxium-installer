@@ -1,0 +1,15 @@
+#!/bin/sh
+#
+# linuxium-installer — auto-launch Calamares when the live session was
+# started from the "Install Linuxium" boot menu entry (which appends the
+# linuxium.installer kernel parameter). On a plain "Live system" boot this
+# exits immediately.
+set -e
+
+grep -qw 'linuxium\.installer' /proc/cmdline 2>/dev/null || exit 0
+
+# Give the GNOME session a moment to finish starting (polkit agent,
+# notification services) before raising the installer window.
+sleep 5
+
+exec calamares "$@"

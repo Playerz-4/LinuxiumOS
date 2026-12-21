@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install Linuxium
+GenericName=System Installer
+Comment=Install Linuxium to this computer
+Exec=calamares
+Icon=linuxium
+Terminal=false
+Categories=System;Settings;
+Keywords=installer;install;system;
+StartupNotify=true
