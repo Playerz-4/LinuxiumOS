@@ -1,0 +1,55 @@
+# Linuxium Calamares branding — derived from calamares' default
+# branding descriptor (CC0-1.0).
+#
+# linuxium.png (the Lynx mascot) is copied next to this file by
+# scripts/sync-includes.sh; the slideshow uses the wallpapers the
+# installed system ships under /usr/share/backgrounds/linuxium/.
+---
+componentName: linuxium
+
+### WELCOME / OVERALL WORDING
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:    true
+
+### WINDOW CONFIGURATION
+windowExpanding:    normal
+windowSize:         800px,520px
+windowPlacement:    center
+
+### PANELS CONFIGURATION
+sidebar:            widget
+navigation:         widget
+
+### STRINGS, IMAGES AND COLORS
+strings:
+    productName:         Linuxium
+    shortProductName:    Linuxium
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       Linuxium 1.0 "Penguin"
+    shortVersionedName:  Linuxium 1.0
+    bootloaderEntryName: Linuxium
+    productUrl:          https://github.com/Playerz-4/LinuxiumOS
+    supportUrl:          https://github.com/Playerz-4/LinuxiumOS/issues
+    knownIssuesUrl:      https://github.com/Playerz-4/LinuxiumOS/issues
+    releaseNotesUrl:     https://github.com/Playerz-4/LinuxiumOS/releases
+
+images:
+    productIcon:         "linuxium.png"
+    productLogo:         "linuxium.png"
+    productWelcome:      "linuxium.png"
+
+style:
+   SidebarBackground:        "#0d1f45"
+   SidebarText:              "#FFFFFF"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#1f5cff"
+
+### SLIDESHOW
+# Image slideshow during the execution step (one image every 2s);
+# no QML file and no slideshowAPI needed.
+slideshow:
+  - "/usr/share/backgrounds/linuxium/linuxium-starry-night.png"
+  - "/usr/share/backgrounds/linuxium/linuxium-oak.png"
+  - "/usr/share/backgrounds/linuxium/linuxium-autumn-days.png"
+  - "/usr/share/backgrounds/linuxium/linuxium-snowy-forest.png"

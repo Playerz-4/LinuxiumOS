@@ -29,7 +29,7 @@ iso:
   publisher: LinuxiumOS contributors
   volume: LINUXIUM
   image_name: linuxium
-  debian_installer: live        # adds the "Install Linuxium" boot entry
+  installer: calamares           # "Install Linuxium" boot entry -> Calamares
   bootappend_live: boot=live components quiet splash noeject hostname=linuxium username=linuxium
 
 branding:
@@ -53,3 +53,5 @@ packages:
     - firefox-esr
     - plymouth
     - fonts-noto-color-emoji
+    - calamares
+    - calamares-settings-debian

@@ -73,6 +73,26 @@ install -D -m 0644 "${ROOT}/config/neofetch/linuxium.ascii" \
 install -D -m 0644 "${ROOT}/third_party/neofetch/neofetch.1" \
     "${INCLUDES}/usr/share/man/man1/neofetch.1"
 
+echo "==> Installing the Calamares installer (Linuxium branding)"
+# Overlays on top of calamares + calamares-settings-debian (installed from
+# the manifest's package list): settings, branding, and the launcher that
+# the "Install Linuxium" boot menu entry triggers via linuxium.installer.
+install -D -m 0644 "${ROOT}/config/calamares/settings.conf" \
+    "${INCLUDES}/etc/calamares/settings.conf"
+install -D -m 0644 "${ROOT}/config/calamares/branding/linuxium/branding.desc" \
+    "${INCLUDES}/etc/calamares/branding/linuxium/branding.desc"
+install -D -m 0644 "${ROOT}/assets/mascot/linuxium-mascot-1024.png" \
+    "${INCLUDES}/etc/calamares/branding/linuxium/linuxium.png"
+install -D -m 0644 "${ROOT}/config/calamares/modules/packages.conf" \
+    "${INCLUDES}/etc/calamares/modules/packages.conf"
+install -D -m 0755 "${ROOT}/config/installer/linuxium-installer" \
+    "${INCLUDES}/usr/bin/linuxium-installer"
+install -D -m 0644 "${ROOT}/config/installer/linuxium-installer.desktop" \
+    "${INCLUDES}/etc/xdg/autostart/linuxium-installer.desktop"
+# Overrides Debian's "Install Debian" application launcher.
+install -D -m 0644 "${ROOT}/config/installer/calamares-install-debian.desktop" \
+    "${INCLUDES}/usr/share/applications/calamares-install-debian.desktop"
+
 echo "==> Copying wallpapers"
 install -m 0644 "${ROOT}"/assets/wallpapers/*.png \
     "${INCLUDES}/usr/share/backgrounds/linuxium/"

@@ -67,7 +67,7 @@ def check_manifest(documents: dict[Path, object]) -> None:
         ("iso", "publisher"),
         ("iso", "volume"),
         ("iso", "image_name"),
-        ("iso", "debian_installer"),
+        ("iso", "installer"),
         ("iso", "bootappend_live"),
         ("branding", "mascot"),
         ("branding", "plymouth_theme"),

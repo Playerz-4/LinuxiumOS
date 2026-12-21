@@ -36,23 +36,24 @@ emit("LINUXIUM_ISO_APPLICATION", manifest["iso"]["application"])
 emit("LINUXIUM_ISO_PUBLISHER", manifest["iso"]["publisher"])
 emit("LINUXIUM_ISO_VOLUME", manifest["iso"]["volume"])
 emit("LINUXIUM_ISO_IMAGE_NAME", manifest["iso"]["image_name"])
-emit("LINUXIUM_ISO_INSTALLER", manifest["iso"]["debian_installer"])
+# Calamares replaces debian-installer; live-build only understands its own
+# installer values (cdrom|netinst|netboot|businesscard|live|none), so map
+# anything else to "none" to keep the d-i stage and menus out of the ISO.
+installer = manifest["iso"].get("installer", "none")
+emit("LINUXIUM_ISO_INSTALLER",
+     "none" if installer == "calamares" else installer)
 emit("LINUXIUM_ISO_BOOTAPPEND", manifest["iso"]["bootappend_live"])
 PY
 )"
 
 # Older debootstrap/live-build packages may not know a brand-new Debian
-# codename yet; fall back to sid for the bootstrap script and the
-# debian-cd installer data (same trick used by Kali's live-build config).
+# codename yet; fall back to sid for the bootstrap script (same trick used
+# by Kali's live-build config). There is no debian-cd data symlink: the
+# ISO's installer is Calamares, not debian-installer.
 DEBOOTSTRAP_SCRIPTS="${DEBOOTSTRAP_SCRIPTS:-/usr/share/debootstrap/scripts}"
 if [ -d "${DEBOOTSTRAP_SCRIPTS}" ] && [ ! -e "${DEBOOTSTRAP_SCRIPTS}/${LINUXIUM_DIST}" ] \
     && [ -e "${DEBOOTSTRAP_SCRIPTS}/sid" ]; then
     ln -sf sid "${DEBOOTSTRAP_SCRIPTS}/${LINUXIUM_DIST}" 2>/dev/null || true
-fi
-LIVE_BUILD_DATA="${LIVE_BUILD:-/usr/share/live/build}"
-if [ -d "${LIVE_BUILD_DATA}/data/debian-cd" ] \
-    && [ ! -e "${LIVE_BUILD_DATA}/data/debian-cd/${LINUXIUM_DIST}" ]; then
-    ln -sf sid "${LIVE_BUILD_DATA}/data/debian-cd/${LINUXIUM_DIST}" 2>/dev/null || true
 fi
 
 lb config noauto \
